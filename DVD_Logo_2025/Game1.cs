@@ -44,7 +44,14 @@ namespace DVD_Logo_2025
             // TODO: Add your update logic here
 
             //Write some if statements to get it to bounce off the walls:
-            
+            if(Keyboard.GetState().IsKeyDown(Keys.Right))
+            {
+                _logoXPos += 5;
+            }
+            if (Keyboard.GetState().IsKeyDown(Keys.Left))
+            {
+                _logoXPos -= 5;
+            }
 
             base.Update(gameTime);
         }

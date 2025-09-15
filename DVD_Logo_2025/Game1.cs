@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.Diagnostics;
 
 namespace DVD_Logo_2025
 {
@@ -9,8 +10,8 @@ namespace DVD_Logo_2025
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private Texture2D _logo;
-        private int _logoXPos = 100;
-        private int _logoYPos = 100;
+        private int _logoXPos;
+        private int _logoYPos;
 
         public Game1()
         {
@@ -19,6 +20,9 @@ namespace DVD_Logo_2025
             IsMouseVisible = true;
             _graphics.PreferredBackBufferWidth = 1200;
             _graphics.PreferredBackBufferHeight = 1000;// Set the window size
+
+            _logoXPos = _graphics.PreferredBackBufferWidth / 2;
+            _logoYPos = _graphics.PreferredBackBufferHeight / 2;
         }
 
         protected override void Initialize()
@@ -42,15 +46,29 @@ namespace DVD_Logo_2025
                 Exit();
 
             // TODO: Add your update logic here
-
+            
             //Write some if statements to get it to bounce off the walls:
-            if(Keyboard.GetState().IsKeyDown(Keys.Right))
+            if (Keyboard.GetState().IsKeyDown(Keys.Right))
             {
-                _logoXPos += 5;
+                if (_logoXPos + _logo.Width < _graphics.PreferredBackBufferWidth)
+                {
+                    _logoXPos += 5;
+                }
             }
             if (Keyboard.GetState().IsKeyDown(Keys.Left))
             {
-                _logoXPos -= 5;
+                if (_logoXPos > 0)
+                {
+                    _logoXPos -= 5;
+                }
+            }
+            if((Keyboard.GetState().IsKeyDown(Keys.Up)))
+            {
+                _logoYPos -= 5;
+            }
+            if (Keyboard.GetState().IsKeyDown(Keys.Down))
+            {
+                _logoYPos += 5;
             }
 
             base.Update(gameTime);
@@ -62,7 +80,7 @@ namespace DVD_Logo_2025
 
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
-            _spriteBatch.Draw(_logo, new Rectangle(_logoXPos, _logoYPos, 50, 50), Color.White);
+            _spriteBatch.Draw(_logo, new Rectangle(_logoXPos, _logoYPos, _logo.Width, _logo.Height), Color.White);
 
             _spriteBatch.End();
 

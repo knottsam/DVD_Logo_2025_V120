@@ -18,7 +18,7 @@ namespace DVD_Logo_2025
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
             _graphics.PreferredBackBufferWidth = 1200;
-            _graphics.PreferredBackBufferHeight = 1000;
+            _graphics.PreferredBackBufferHeight = 1000;// Set the window size
         }
 
         protected override void Initialize()
